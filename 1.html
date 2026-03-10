@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEAM Paints - Color Your World</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --success: #10b981;
+            --text: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></svg>') repeat;
+            animation: float 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-50px, -50px) rotate(360deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* Company Overview */
+        .overview {
+            background: var(--light);
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .overview-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .overview-card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .overview-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: scale(1.03);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(45deg, #e0e7ff, #c7d2fe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .availability {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--success);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Paint Calculator */
+        .calculator {
+            background: linear-gradient(to bottom, #f0f9ff, #e0f2fe);
+        }
+
+        .calc-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .calc-result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .calc-result.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Color Visualizer */
+        .visualizer {
+            background: var(--dark);
+            color: white;
+        }
+
+        .visualizer .section-title {
+            color: white;
+        }
+
+        .viz-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .upload-area {
+            border: 3px dashed var(--secondary);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--accent);
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .color-palette {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .color-option {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .color-option:hover, .color-option.active {
+            border-color: white;
+            transform: scale(1.2);
+        }
+
+        .color-option::after {
+            content: attr(data-name);
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .color-option:hover::after {
+            opacity: 1;
+        }
+
+        #canvas-container {
+            margin-top: 2rem;
+            display: none;
+        }
+
+        #roomCanvas {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Booking Section */
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Gallery */
+        .gallery {
+            background: var(--light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 300px;
+            background: linear-gradient(45deg, #ddd, #eee);
+            cursor: pointer;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 2rem;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Reviews */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--accent);
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Contact & Feedback */
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .contact-section .section-title {
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item i {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feedback-form {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .feedback-form input, .feedback-form textarea, .feedback-form select {
+            background: rgba(255,255,255,0.9);
+            border: none;
+        }
+
+        .rating-input {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .rating-input i {
+            font-size: 1.5rem;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .rating-input i.active, .rating-input i:hover {
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .contact-grid, .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 3rem 5%;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 9999;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .toast.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <i class="fas fa-paint-roller"></i>
+            KEAM Paints
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#calculator">Calculator</a></li>
+            <li><a href="#visualizer">Visualizer</a></li>
+            <li><a href="#booking">Book Service</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Color Your World with KEAM</h1>
+            <p>Premium paints, professional services, and innovative tools to transform your spaces</p>
+            <div class="cta-buttons">
+                <a href="#products" class="btn btn-primary">Explore Products</a>
+                <a href="#visualizer" class="btn btn-secondary">Try Visualizer</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Overview -->
+    <section class="overview" id="about">
+        <h2 class="section-title fade-in">Why Choose KEAM Paints</h2>
+        <div class="overview-grid">
+            <div class="overview-card fade-in">
+                <i class="fas fa-leaf"></i>
+                <h3>Eco-Friendly</h3>
+                <p>Committed to environmental sustainability with low-VOC, lead-free formulations</p>
+            </div>
+            <div class="overview-card fade-in">
+                <i class="fas fa-award"></i>
+                <h3>Premium Quality</h3>
+                <p>ISO certified manufacturing ensuring durability and perfect finish</p>
+            </div>
+            <div class="overview-card fade-in">
+                <i class="fas fa-palette"></i>
+                <h3>Infinite Colors</h3>
+                <p>Custom color matching and exclusive designer collections</p>
+            </div>
+            <div class="overview-card fade-in">
+                <i class="fas fa-tools"></i>
+                <h3>Expert Services</h3>
+                <p>Professional painting teams with 10+ years experience</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products">
+        <h2 class="section-title fade-in">Our Products</h2>
+        <div class="products-grid">
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Interior Paints</h3>
+                    <p>Smooth finishes for living spaces with anti-fungal properties</p>
+                    <span class="availability">In Stock</span>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image" style="background: linear-gradient(45deg, #fecaca, #fee2e2);">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Exterior Paints</h3>
+                    <p>Weather-resistant coatings that protect against harsh elements</p>
+                    <span class="availability">In Stock</span>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image" style="background: linear-gradient(45deg, #bfdbfe, #dbeafe);">
+                    <i class="fas fa-tint-slash"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Waterproof Paints</h3>
+                    <p>Advanced waterproofing solutions for bathrooms and exteriors</p>
+                    <span class="availability">In Stock</span>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image" style="background: linear-gradient(45deg, #ddd6fe, #ede9fe);">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Decorative Paints</h3>
+                    <p>Textures, stencils, and specialty finishes for unique aesthetics</p>
+                    <span class="availability">Limited Stock</span>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image" style="background: linear-gradient(45deg, #bbf7d0, #dcfce7);">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Primers & Coatings</h3>
+                    <p>Surface preparation and protective base coats</p>
+                    <span class="availability">In Stock</span>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image" style="background: linear-gradient(45deg, #fde68a, #fef3c7);">
+                    <i class="fas fa-spray-can"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Industrial Coatings</h3>
+                    <p>Heavy-duty solutions for commercial and industrial applications</p>
+                    <span class="availability">Pre-Order</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Paint Calculator -->
+    <section class="calculator" id="calculator">
+        <h2 class="section-title fade-in">Paint Calculator</h2>
+        <div class="calc-container fade-in">
+            <div class="input-group">
+                <label>Room Length (feet)</label>
+                <input type="number" id="length" placeholder="e.g., 12" min="1">
+            </div>
+            <div class="input-group">
+                <label>Room Width (feet)</label>
+                <input type="number" id="width" placeholder="e.g., 10" min="1">
+            </div>
+            <div class="input-group">
+                <label>Wall Height (feet)</label>
+                <input type="number" id="height" placeholder="e.g., 10" min="1">
+            </div>
+            <div class="input-group">
+                <label>Number of Doors/Windows to exclude</label>
+                <input type="number" id="openings" placeholder="e.g., 2" min="0" value="0">
+            </div>
+            <div class="input-group">
+                <label>Paint Type</label>
+                <select id="paintType">
+                    <option value="350">Premium Emulsion (350 sq ft/ltr)</option>
+                    <option value="400">Economy Emulsion (400 sq ft/ltr)</option>
+                    <option value="300">Texture Paint (300 sq ft/ltr)</option>
+                    <option value="250">Enamel Paint (250 sq ft/ltr)</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="calculatePaint()" style="width: 100%;">
+                <i class="fas fa-calculator"></i> Calculate
+            </button>
+            
+            <div class="calc-result" id="calcResult">
+                <h3>Estimated Requirements</h3>
+                <p style="font-size: 1.25rem; margin: 1rem 0;">
+                    <strong>Wall Area:</strong> <span id="wallArea">0</span> sq ft<br>
+                    <strong>Paint Required:</strong> <span id="paintNeeded">0</span> liters<br>
+                    <strong>Estimated Cost:</strong> ₹<span id="estimatedCost">0</span>
+                </p>
+                <small>Based on 2 coats. Actual may vary by surface condition.</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color Visualizer -->
+    <section class="visualizer" id="visualizer">
+        <h2 class="section-title fade-in">Color Visualizer</h2>
+        <div class="viz-container fade-in">
+            <div class="upload-area" onclick="document.getElementById('roomUpload').click()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Upload Your Room Photo</h3>
+                <p>Click here or drag and drop an image</p>
+                <input type="file" id="roomUpload" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+            </div>
+            
+            <div class="color-palette" id="colorPalette" style="display: none;">
+                <div class="color-option active" style="background: #fef3c7;" data-name="Cream" onclick="applyColor('#fef3c7')"></div>
+                <div class="color-option" style="background: #fecaca;" data-name="Rose" onclick="applyColor('#fecaca')"></div>
+                <div class="color-option" style="background: #bfdbfe;" data-name="Sky" onclick="applyColor('#bfdbfe')"></div>
+                <div class="color-option" style="background: #bbf7d0;" data-name="Mint" onclick="applyColor('#bbf7d0')"></div>
+                <div class="color-option" style="background: #ddd6fe;" data-name="Lavender" onclick="applyColor('#ddd6fe')"></div>
+                <div class="color-option" style="background: #fde68a;" data-name="Sunshine" onclick="applyColor('#fde68a')"></div>
+                <div class="color-option" style="background: #e2e8f0;" data-name="Grey" onclick="applyColor('#e2e8f0')"></div>
+                <div class="color-option" style="background: #1e3a8a;" data-name="Navy" onclick="applyColor('#1e3a8a')"></div>
+            </div>
+
+            <div id="canvas-container">
+                <canvas id="roomCanvas"></canvas>
+                <p style="margin-top: 1rem; color: #94a3b8;">
+                    <i class="fas fa-info-circle"></i> 
+                    Click on the wall areas to apply selected color. This is a simulation.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Services -->
+    <section id="booking">
+        <h2 class="section-title fade-in">Book Painting Service</h2>
+        <div class="booking-form fade-in">
+            <div class="form-row">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="bookName" placeholder="Your name" required>
+                </div>
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="bookPhone" placeholder="+91 98765 43210" required>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="bookEmail" placeholder="your@email.com">
+            </div>
+            <div class="input-group">
+                <label>Service Type</label>
+                <select id="serviceType">
+                    <option value="interior">Interior Painting</option>
+                    <option value="exterior">Exterior Painting</option>
+                    <option value="design">Wall Design & Textures</option>
+                    <option value="waterproof">Waterproof Coating</option>
+                    <option value="full">Full Home Painting</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <div class="input-group">
+                    <label>Preferred Date</label>
+                    <input type="date" id="bookDate" required>
+                </div>
+                <div class="input-group">
+                    <label>Preferred Time</label>
+                    <select id="bookTime">
+                        <option value="morning">Morning (9 AM - 12 PM)</option>
+                        <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+                        <option value="evening">Evening (4 PM - 6 PM)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Address</label>
+                <textarea id="bookAddress" placeholder="Complete address with landmark" required></textarea>
+            </div>
+            <div class="input-group">
+                <label>Additional Requirements</label>
+                <textarea id="bookNotes" placeholder="Specific requirements, preferred brands, etc."></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="submitBooking()" style="width: 100%;">
+                <i class="fas fa-calendar-check"></i> Request Booking
+            </button>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title fade-in">Inspiration Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in" style="background: linear-gradient(45deg, #fef3c7, #fde68a);">
+                <div class="gallery-overlay">
+                    <h3>Modern Living Room</h3>
+                    <p>Warm beige tones with accent wall</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in" style="background: linear-gradient(45deg, #bfdbfe, #3b82f6);">
+                <div class="gallery-overlay">
+                    <h3>Coastal Bedroom</h3>
+                    <p>Calming blue palette for relaxation</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in" style="background: linear-gradient(45deg, #bbf7d0, #10b981);">
+                <div class="gallery-overlay">
+                    <h3>Fresh Kitchen</h3>
+                    <p>Sage green cabinets with white walls</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in" style="background: linear-gradient(45deg, #ddd6fe, #8b5cf6);">
+                <div class="gallery-overlay">
+                    <h3>Luxury Dining</h3>
+                    <p>Deep purple feature wall</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in" style="background: linear-gradient(45deg, #fecaca, #ef4444);">
+                <div class="gallery-overlay">
+                    <h3>Bold Entryway</h3>
+                    <p>Statement red with neutral balance</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in" style="background: linear-gradient(45deg, #e2e8f0, #64748b);">
+                <div class="gallery-overlay">
+                    <h3>Minimalist Home Office</h3>
+                    <p>Grey scale productivity space</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+        <h2 class="section-title fade-in">Customer Reviews</h2>
+        <div class="reviews-grid">
+            <div class="review-card fade-in">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"The color visualizer helped me choose the perfect shade for my bedroom. The painting team was professional and finished ahead of schedule!"</p>
+                <div class="reviewer">
+                    <div class="avatar">RS</div>
+                    <div>
+                        <strong>Rahul Sharma</strong>
+                        <div style="font-size: 0.875rem; color: #64748b;">Interior Painting</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card fade-in">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"Excellent quality paints. The waterproof coating has kept our exterior walls perfect through two monsoons. Highly recommended!"</p>
+                <div class="reviewer">
+                    <div class="avatar">PK</div>
+                    <div>
+                        <strong>Priya Kumar</strong>
+                        <div style="font-size: 0.875rem; color: #64748b;">Waterproofing Service</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card fade-in">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p>"The paint calculator was accurate and saved us money. Customer service guided us through color selection patiently."</p>
+                <div class="reviewer">
+                    <div class="avatar">AN</div>
+                    <div>
+                        <strong>Arun Nair</strong>
+                        <div style="font-size: 0.875rem; color: #64748b;">Full Home Painting</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Feedback -->
+    <section class="contact-section" id="contact">
+        <h2 class="section-title fade-in">Contact Us</h2>
+        <div class="contact-grid fade-in">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Address</strong><br>
+                        Technopark Road, Kazhakkoottam,<br>
+                        Thiruvananthapuram – 695581
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Phone</strong><br>
+                        +91 98765 43210<br>
+                        <small>Mon-Sat: 9 AM - 6 PM</small>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong><br>
+                        support@keampaints.com
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Working Hours</strong><br>
+                        Monday - Saturday: 9 AM - 6 PM<br>
+                        Sunday: Closed
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-form">
+                <h3 style="margin-bottom: 1.5rem;">Share Your Feedback</h3>
+                <div class="form-row">
+                    <div class="input-group">
+                        <input type="text" id="feedName" placeholder="Your Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="feedEmail" placeholder="Email Address" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="feedPhone" placeholder="Phone Number">
+                </div>
+                <div class="input-group">
+                    <select id="feedProduct" style="width: 100%; padding: 0.75rem; border-radius: 8px;">
+                        <option value="">Select Product/Service</option>
+                        <option value="interior">Interior Paints</option>
+                        <option value="exterior">Exterior Paints</option>
+                        <option value="service">Painting Service</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label style="color: white; margin-bottom: 0.5rem; display: block;">Rate Your Experience</label>
+                    <div class="rating-input" id="starRating">
+                        <i class="fas fa-star" onclick="setRating(1)"></i>
+                        <i class="fas fa-star" onclick="setRating(2)"></i>
+                        <i class="fas fa-star" onclick="setRating(3)"></i>
+                        <i class="fas fa-star" onclick="setRating(4)"></i>
+                        <i class="fas fa-star" onclick="setRating(5)"></i>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <textarea id="feedMessage" placeholder="Your feedback or suggestions..." required></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="submitFeedback()" style="width: 100%; background: var(--accent);">
+                    <i class="fas fa-paper-plane"></i> Submit Feedback
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p>&copy; 2024 KEAM Paints. All rights reserved. | Color Your World with KEAM</p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i> <span id="toastMessage">Success!</span>
+    </div>
+
+    <script>
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Paint Calculator
+        function calculatePaint() {
+            const length = parseFloat(document.getElementById('length').value) || 0;
+            const width = parseFloat(document.getElementById('width').value) || 0;
+            const height = parseFloat(document.getElementById('height').value) || 0;
+            const openings = parseInt(document.getElementById('openings').value) || 0;
+            const coverage = parseInt(document.getElementById('paintType').value);
+
+            if (length && width && height) {
+                const perimeter = 2 * (length + width);
+                const grossArea = perimeter * height;
+                const openingArea = openings * 20; // Assuming 20 sq ft per door/window
+                const netArea = Math.max(0, grossArea - openingArea);
+                const paintNeeded = Math.ceil((netArea / coverage) * 2); // 2 coats
+                const cost = paintNeeded * 350; // Assuming ₹350 per liter average
+
+                document.getElementById('wallArea').textContent = netArea.toFixed(0);
+                document.getElementById('paintNeeded').textContent = paintNeeded;
+                document.getElementById('estimatedCost').textContent = cost.toLocaleString('en-IN');
+                document.getElementById('calcResult').classList.add('show');
+            } else {
+                showToast('Please fill in all dimensions');
+            }
+        }
+
+        // Color Visualizer
+        let currentColor = '#fef3c7';
+        let canvas, ctx;
+        let img = new Image();
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    img.onload = function() {
+                        canvas = document.getElementById('roomCanvas');
+                        ctx = canvas.getContext('2d');
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        ctx.drawImage(img, 0, 0);
+                        
+                        document.getElementById('canvas-container').style.display = 'block';
+                        document.getElementById('colorPalette').style.display = 'flex';
+                        document.querySelector('.upload-area').style.display = 'none';
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function applyColor(color) {
+            currentColor = color;
+            document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (canvas && ctx) {
+                // Simple overlay effect (in real app, would use more sophisticated masking)
+                ctx.globalAlpha = 0.3;
+                ctx.fillStyle = color;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.globalAlpha = 1.0;
+                ctx.drawImage(img, 0, 0);
+                
+                // Add color tint overlay
+                ctx.globalCompositeOperation = 'multiply';
+                ctx.fillStyle = color;
+                ctx.globalAlpha = 0.4;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.globalAlpha = 1.0;
+            }
+        }
+
+        // Canvas click to apply color to specific areas (simplified)
+        document.getElementById('roomCanvas')?.addEventListener('click', function(e) {
+            if (!ctx) return;
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+            const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+            
+            // Flood fill simulation (simplified circle brush)
+            ctx.beginPath();
+            ctx.arc(x, y, 50, 0, 2 * Math.PI);
+            ctx.fillStyle = currentColor;
+            ctx.globalAlpha = 0.5;
+            ctx.fill();
+            ctx.globalAlpha = 1.0;
+        });
+
+        // Booking Form
+        function submitBooking() {
+            const name = document.getElementById('bookName').value;
+            const phone = document.getElementById('bookPhone').value;
+            const date = document.getElementById('bookDate').value;
+
+            if (name && phone && date) {
+                showToast('Booking request submitted! We will contact you shortly.');
+                document.querySelector('.booking-form').reset();
+            } else {
+                showToast('Please fill in all required fields');
+            }
+        }
+
+        // Feedback Form
+        let currentRating = 0;
+
+        function setRating(rating) {
+            currentRating = rating;
+            const stars = document.querySelectorAll('#starRating i');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        function submitFeedback() {
+            const name = document.getElementById('feedName').value;
+            const email = document.getElementById('feedEmail').value;
+            const message = document.getElementById('feedMessage').value;
+
+            if (name && email && message) {
+                showToast('Thank you for your feedback!');
+                document.querySelector('.feedback-form').reset();
+                setRating(0);
+            } else {
+                showToast('Please fill in all required fields');
+            }
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Set minimum date for booking to today
+        document.getElementById('bookDate').min = new Date().toISOString().split('T')[0];
+
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'white';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = '1rem';
+            navLinks.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+        });
+    </script>
+</body>
+</html>
